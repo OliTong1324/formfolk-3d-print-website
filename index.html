@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>Formfolk — 3D printing, delivered</title>
+    <meta name="description" content="Upload a 3D model, choose your print, and have it delivered to your door.">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Formfolk home">
+        <img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">
+        formfolk
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#materials">Materials</a>
+        <a href="#help">Help</a>
+      </nav>
+      <a class="header-link" href="#upload">Start a print <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> Your idea, made real</div>
+          <h1>From 3D file<br>to <span>front door.</span></h1>
+          <p>Upload your design. We’ll print it with care and ship it straight to you. No special equipment, no guesswork.</p>
+          <a class="button button-dark hero-cta" href="#upload">Get a free estimate <span aria-hidden="true">↓</span></a>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true"><i>J</i><i>M</i><i>A</i></div>
+            <p><strong>Made for makers</strong><br><span>Thoughtful prints, delivered simply.</span></p>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a 3D printed sculptural object">
+          <div class="art-label"><span>01 / 03</span> A better way to make</div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-cube">
+            <div class="cube-top"></div>
+            <div class="cube-front"></div>
+            <div class="cube-side"></div>
+            <div class="cube-cutout"></div>
+          </div>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">✳</span>
+          <div class="art-caption"><span>DESIGNED BY YOU</span><span>MADE BY US</span></div>
+        </div>
+      </section>
+
+      <section class="order-section" id="upload">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">01 — Start your print</span>
+            <h2>Let’s make something.</h2>
+          </div>
+          <p>Get a quick estimate in a few easy steps.<br>No account needed to get started.</p>
+        </div>
+        <div class="order-grid">
+          <div class="order-card">
+            <div class="card-title-row">
+              <div><span class="step-number">1</span><h3>Upload your 3D file</h3></div>
+              <span class="file-types">STL · OBJ · 3MF</span>
+            </div>
+            <label class="upload-zone" id="drop-zone" for="model-file">
+              <input id="model-file" type="file" accept=".stl,.obj,.3mf,.step,.stp" hidden>
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <strong id="upload-title">Drop your file here</strong>
+              <span id="upload-hint">or <span class="text-link">browse files</span> on your device</span>
+              <span class="upload-note" id="upload-note">Maximum file size 100 MB</span>
+            </label>
+            <p class="privacy-note"><span aria-hidden="true">◇</span> Your file stays on this device in this prototype.</p>
+          </div>
+
+          <div class="order-card options-card" id="materials">
+            <div class="card-title-row">
+              <div><span class="step-number">2</span><h3>Choose your finish</h3></div>
+              <span class="subtle-label">You can change this later</span>
+            </div>
+            <div class="option-field">
+              <label for="material">Material</label>
+              <div class="select-wrap">
+                <select id="material">
+                  <option value="pla">PLA · Everyday</option>
+                  <option value="petg">PETG · Tough &amp; flexible</option>
+                  <option value="resin">Resin · Fine detail</option>
+                </select>
+                <span aria-hidden="true">⌄</span>
+              </div>
+              <p class="field-help" id="material-help">A smooth, versatile choice for everyday objects.</p>
+            </div>
+            <div class="option-field quantity-field">
+              <label for="quantity">Quantity</label>
+              <div class="quantity-control">
+                <button type="button" id="quantity-minus" aria-label="Decrease quantity">−</button>
+                <input id="quantity" type="number" value="1" min="1" max="20" inputmode="numeric">
+                <button type="button" id="quantity-plus" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="delivery-note"><span aria-hidden="true">✦</span> Estimated delivery <strong>5–8 business days</strong></div>
+          </div>
+
+          <aside class="quote-card">
+            <div class="quote-topline"><span>YOUR ESTIMATE</span><span class="estimate-dot"></span></div>
+            <div class="price" id="price">$18<span>.00</span></div>
+            <p class="price-caption">Estimated total <span>·</span> shipping included</p>
+            <div class="quote-divider"></div>
+            <div class="quote-row"><span>Print estimate</span><strong id="print-price">$12.00</strong></div>
+            <div class="quote-row"><span>Shipping</span><strong>Included</strong></div>
+            <button type="button" class="button button-accent quote-button" id="continue-button">Continue to shipping <span aria-hidden="true">→</span></button>
+            <p class="quote-disclaimer">Demo estimate only. A final quote requires checking your model.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-intro">
+          <span class="eyebrow">Made easy, end to end</span>
+          <h2>Good things<br>take shape.</h2>
+          <p>From the first upload to the final unboxing, we make the process feel effortless.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-index">01</span>
+            <div class="step-visual visual-upload" aria-hidden="true"><span>⬆</span><i></i><i></i><i></i></div>
+            <h3>Send us your design</h3>
+            <p>Upload a 3D file and pick the material that suits your idea.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-index">02</span>
+            <div class="step-visual visual-print" aria-hidden="true"><span class="print-head"></span><span class="print-bed"></span><span class="print-object"></span></div>
+            <h3>We make it with care</h3>
+            <p>Our print partners bring your model to life, layer by layer.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-index">03</span>
+            <div class="step-visual visual-delivery" aria-hidden="true"><span class="parcel"></span><span class="parcel-tape"></span><span class="delivery-star">✳</span></div>
+            <h3>It arrives at your door</h3>
+            <p>We pack your print thoughtfully and send it right your way.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="bottom-cta" id="help">
+        <span class="eyebrow">Have a question?</span>
+        <h2>Your next idea is closer than you think.</h2>
+        <a href="#upload">Start a print <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#" aria-label="Formfolk home"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">formfolk</a>
+      <span>Thoughtfully made. Delivered to you.</span>
+      <span>© 2026 Formfolk</span>
+    </footer>
+
+    <dialog class="shipping-dialog" id="shipping-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+      <span class="eyebrow">Almost there</span>
+      <h2 id="dialog-title">Where should we send it?</h2>
+      <p class="dialog-intro">This is a design preview. Your details won’t be submitted or stored.</p>
+      <form id="shipping-form" class="shipping-form">
+        <label for="full-name">Name</label>
+        <input id="full-name" name="name" autocomplete="name" placeholder="Your name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="address">Shipping address</label>
+        <input id="address" name="address" autocomplete="street-address" placeholder="Street address" required>
+        <button class="button button-accent" type="submit">Review demo order <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="form-message" id="form-message" role="status"></p>
+    </dialog>
+  </body>
+</html>
